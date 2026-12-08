@@ -1,0 +1,14 @@
+{%- set counterpart = collections.all | getTranslationCounterpart(page) -%}
+{%- set isEn = page.lang == "en" or page.url.startsWith("/en/") -%}
+
+{%- if counterpart -%}
+  <nav class="lang-switcher full-post__lang-switcher" aria-label="Language switcher">
+    {%- if isEn -%}
+      <a class="lang-switcher__item" href="{{ counterpart.url }}" hreflang="ru" lang="ru">RU</a>
+      <a class="lang-switcher__item is-active" aria-current="true">EN</a>
+    {%- else -%}
+      <a class="lang-switcher__item is-active" aria-current="true">РУ</a>
+      <a class="lang-switcher__item" href="{{ counterpart.url }}" hreflang="en" lang="en">EN</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

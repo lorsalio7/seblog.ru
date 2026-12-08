@@ -1,0 +1,14 @@
+@use "global" as *;
+
+.notice {
+  border-top: 1px solid var(--color-mischka);
+  padding: 12px 0;
+  margin-bottom: 18px;
+
+  &__text {
+    margin: 0;
+    line-height: 150%;
+    font-size: 13px;
+    color: var(--color-raven);
+  }
+}

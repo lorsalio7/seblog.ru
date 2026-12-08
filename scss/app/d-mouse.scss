@@ -1,0 +1,160 @@
+// @use "global";
+@use "utils/mixins" as *;
+
+.d-mouse {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.d-mouse__timer-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  width: 48%;
+  height: 250px;
+  box-sizing: border-box;
+  background-color: var(--color-ebony-clay);
+
+  @include max($sm) {
+    height: 200px;
+  }
+}
+
+.d-mouse__seconds {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 60px;
+  line-height: 1;
+  color: var(--color-white);
+
+  @include max($sm) {
+    font-size: 50px;
+  }
+
+  @include max($xs) {
+    font-size: 40px;
+  }
+
+  @include max($xxs) {
+    font-size: 30px;
+  }
+}
+
+.d-mouse__button {
+  display: block;
+  border: 1px solid var(--color-white);
+  border-radius: 5px;
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--color-ebony-clay);
+  background-color: var(--color-white);
+  transition:
+    background-color 0.1s ease-in-out,
+    color 0.1s ease-in-out;
+  cursor: pointer;
+
+  &:active {
+    color: var(--color-white);
+    background-color: var(--color-ebony-clay);
+  }
+
+  @include max($xxs) {
+    padding: 10px 13px;
+    font-size: 14px;
+  }
+}
+
+.d-mouse__button--hidden {
+  display: none;
+}
+
+.d-mouse__action-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--color-ebony-clay);
+  border-radius: 5px;
+  width: 48%;
+  height: 250px;
+  box-sizing: border-box;
+  cursor: pointer;
+
+  @include max($sm) {
+    height: 200px;
+  }
+}
+
+.d-mouse__effect {
+  position: absolute;
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  background-color: var(--color-gull-gray);
+  transform: translate(-50%, -50%) scale(0);
+  animation: scale 0.3s ease-in-out;
+}
+
+@keyframes scale {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(6);
+  }
+}
+
+.d-mouse__text {
+  z-index: 1;
+  color: var(--color-ebony-clay);
+  pointer-events: none;
+  user-select: none;
+}
+
+.raw-content .d-mouse__result-text {
+  font-size: 20px;
+  text-align: center;
+  user-select: none;
+}
+
+.d-mouse-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.d-mouse-result__field {
+  margin-bottom: 30px;
+  border: 1px solid var(--color-ebony-clay);
+  border-radius: 5px;
+  padding: 20px;
+  width: 48%;
+  height: 100px;
+  box-sizing: border-box;
+}
+
+.d-mouse-result__subject {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 20px;
+  text-align: center;
+  color: var(--color-ebony-clay);
+
+  @include max($xs) {
+    font-size: 18px;
+  }
+}
+
+.d-mouse-result__counter {
+  display: block;
+  font-size: 20px;
+  text-align: center;
+  color: var(--color-ebony-clay);
+
+  @include max($xs) {
+    font-size: 18px;
+  }
+}

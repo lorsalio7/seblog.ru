@@ -1,0 +1,9 @@
+{%- set isEn = page.lang == "en" or page.url.startsWith("/en/") -%}
+
+<div class="notice">
+  {% if isEn %}
+  <p class="notice__text">All materials on this website are published for informational purposes only. Any actions you take with your devices are strictly at your own risk. The site administration is not responsible for any possible consequences.</p>
+  {% else %}
+  <p class="notice__text">Все материалы на сайте опубликованы исключительно в ознакомительных целях. Любые действия с вашим устройством вы выполняете на свой страх и риск. Администрация сайта не несет ответственности за возможные последствия.</p>
+  {% endif %}
+</div>

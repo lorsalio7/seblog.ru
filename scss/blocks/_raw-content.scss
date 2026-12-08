@@ -1,0 +1,298 @@
+@use "global" as *;
+@use "utils" as *;
+
+.inline-code {
+  border: 1px solid var(--color-mischka);
+  border-radius: 5px;
+  padding: 4px;
+  font-family: monospace;
+  background-color: var(--color-catskill-white);
+}
+
+.raw-content p {
+  margin-top: 0;
+  margin-bottom: 30px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--color-ebony-clay);
+}
+
+.raw-content p a {
+  color: var(--color-primary);
+}
+
+.raw-content p strong {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--color-ebony-clay);
+}
+
+.raw-content img {
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 30px;
+  border: 1px solid var(--color-mischka);
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.raw-content h2,
+.raw-content h3,
+.raw-content h4,
+.raw-content h5,
+.raw-content h6 {
+  margin-top: 0;
+  margin-bottom: 30px;
+  line-height: 1.6;
+  color: var(--color-ebony-clay);
+
+  @include max($sm) {
+    line-height: 1.5;
+  }
+}
+
+.raw-content h2 {
+  font-size: 30px;
+
+  @include max($md) {
+    font-size: 28px;
+  }
+
+  @include max($sm) {
+    font-size: 26px;
+  }
+
+  @include max($xs) {
+    font-size: 24px;
+  }
+
+  @include max($xxs) {
+    font-size: 20px;
+  }
+}
+
+.raw-content h3 {
+  font-size: 27px;
+
+  @include max($md) {
+    font-size: 25px;
+  }
+
+  @include max($sm) {
+    font-size: 23px;
+  }
+
+  @include max($xs) {
+    font-size: 21px;
+  }
+
+  @include max($xxs) {
+    font-size: 17px;
+  }
+}
+
+.raw-content h4 {
+  font-size: 25px;
+
+  @include max($md) {
+    font-size: 23px;
+  }
+
+  @include max($sm) {
+    font-size: 21px;
+  }
+
+  @include max($xs) {
+    font-size: 19px;
+  }
+
+  @include max($xxs) {
+    font-size: 15px;
+  }
+}
+
+.raw-content h5 {
+  font-size: 23px;
+
+  @include max($md) {
+    font-size: 21px;
+  }
+
+  @include max($sm) {
+    font-size: 19px;
+  }
+
+  @include max($xs) {
+    font-size: 17px;
+  }
+
+  @include max($xxs) {
+    font-size: 13px;
+  }
+}
+
+.raw-content h6 {
+  font-size: 21px;
+
+  @include max($md) {
+    font-size: 19px;
+  }
+
+  @include max($sm) {
+    font-size: 17px;
+  }
+
+  @include max($xs) {
+    font-size: 15px;
+  }
+
+  @include max($xxs) {
+    font-size: 11px;
+  }
+}
+
+.raw-content h2[id]::before {
+  content: "";
+  display: block;
+  margin-top: -90px;
+  width: 1px;
+  height: 90px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.raw-content h3[id]::before {
+  content: "";
+  display: block;
+  margin-top: -90px;
+  width: 1px;
+  height: 90px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.raw-content h4[id]::before {
+  content: "";
+  display: block;
+  margin-top: -90px;
+  width: 1px;
+  height: 90px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.raw-content h5[id]::before {
+  content: "";
+  display: block;
+  margin-top: -90px;
+  width: 1px;
+  height: 90px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.raw-content h6[id]::before {
+  content: "";
+  display: block;
+  margin-top: -90px;
+  width: 1px;
+  height: 90px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.raw-content p[id]::before {
+  content: "";
+  display: block;
+  margin-top: -90px;
+  width: 1px;
+  height: 90px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.raw-content blockquote {
+  margin: 0 0 30px;
+  border-left: 5px solid var(--color-raven);
+  padding: 35px 60px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--color-raven);
+  background-color: var(--color-catskill-white);
+
+  @include max($sm) {
+    padding: 30px 45px;
+  }
+
+  @include max($xs) {
+    padding: 30px 35px;
+  }
+
+  @include max($xxs) {
+    padding: 20px;
+    font-size: 17px;
+  }
+}
+
+.raw-content ul {
+  margin-top: 0;
+  margin-bottom: 30px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--color-ebony-clay);
+
+  @include max($xs) {
+    padding-left: 25px;
+  }
+}
+
+.raw-content ol {
+  margin-top: 0;
+  margin-bottom: 30px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--color-ebony-clay);
+
+  @include max($xs) {
+    padding-left: 25px;
+  }
+}
+
+.raw-content .table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.raw-content .table-wrapper table {
+  border-collapse: collapse;
+  width: 100%;
+  white-space: normal;
+  text-align: left;
+  color: var(--color-ebony-clay);
+}
+
+.raw-content .table-wrapper thead tr {
+  border-bottom: 3px solid var(--color-raven);
+  background-color: var(--color-catskill-white);
+}
+
+.raw-content .table-wrapper th {
+  padding: 15px;
+}
+
+.raw-content .table-wrapper tbody th {
+  padding: 15px;
+  font-weight: 400;
+}
+
+.raw-content .table-wrapper table tbody tr:nth-child(odd) {
+  background-color: var(--color-mischka);
+}
+
+.raw-content .table-wrapper table tbody tr {
+  border-bottom: 1px solid var(--color-raven);
+  background-color: var(--color-catskill-white);
+}

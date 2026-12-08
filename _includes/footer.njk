@@ -1,0 +1,10 @@
+{%- set isEn = page.lang == "en" or page.url.startsWith("/en/") -%}
+
+<footer class="site-footer">
+  <div class="site-footer__row container">
+    &copy;<span class="site-footer__year"></span>&ensp;{% if isEn %}All rights reserved. Copying materials is prohibited.{% else %}Все права защищены. Копирование материалов запрещено.{% endif %}
+  </div>
+  <div class="site-footer__row container">
+    <a class="site-footer__link" href="/about/">{% if isEn %}About{% else %}О сайте{% endif %}</a>
+  </div>
+</footer>

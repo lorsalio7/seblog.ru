@@ -1,0 +1,37 @@
+@use "global" as *;
+@use "utils" as *;
+
+.category-header__container {
+  padding-top: 40px;
+  padding-bottom: 20px;
+}
+
+.category-header__title {
+  margin-top: 0;
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--color-ebony-clay);
+
+  @include max($md) {
+    font-size: 26px;
+  }
+
+  @include max($sm) {
+    font-size: 24px;
+  }
+
+  @include max($xs) {
+    font-size: 22px;
+  }
+
+  @include max($xxs) {
+    font-size: 20px;
+  }
+}
+
+.category-header__meta {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 14px;
+  color: var(--color-gull-gray);
+}

@@ -1,0 +1,12 @@
+@use "utils" as *;
+
+/* $name, $font-family, $weight, $style, $font-name-local, $font-name-local-alternate */
+@include font(
+  "InterRegular",
+  "Inter",
+  400,
+  normal,
+  "Inter Regular",
+  "Inter-Regular"
+);
+@include font("InterBold", "Inter", 700, normal, "Inter Bold", "Inter-Bold");

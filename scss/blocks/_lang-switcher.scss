@@ -1,0 +1,25 @@
+.lang-switcher__item {
+  color: var(--color-ebony-clay);
+  text-decoration: none;
+}
+
+.lang-switcher__item[href] {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.lang-switcher__item:first-child {
+  margin-right: 4px;
+}
+
+.lang-switcher__item:not(:first-child)::before {
+  content: "";
+  position: relative;
+  top: 2px;
+  width: 1px;
+  height: 16px;
+  display: inline-flex;
+  background-color: var(--color-ebony-clay);
+  color: var(--color-gull-gray);
+  margin-right: 8px;
+}

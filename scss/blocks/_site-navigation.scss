@@ -1,0 +1,44 @@
+@use "global" as *;
+@use "utils" as *;
+
+.site-navigation {
+  z-index: 3;
+}
+
+.site-navigation__list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+
+  @include max($md) {
+    justify-content: center;
+  }
+}
+
+.site-navigation__item {
+  @include max($md) {
+    margin: 10px;
+  }
+}
+
+.site-navigation__item:not(:last-of-type) {
+  margin-right: 25px;
+
+  @include max($md) {
+    margin-right: 10px;
+  }
+}
+
+.site-navigation__link {
+  font-size: 16px;
+  text-decoration: none;
+  color: var(--color-ebony-clay);
+  transition: opacity 0.3s ease-in-out;
+
+  @include hover-focus {
+    text-decoration: underline;
+    opacity: 0.8;
+  }
+}

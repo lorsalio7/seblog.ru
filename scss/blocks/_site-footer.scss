@@ -1,0 +1,23 @@
+@use "global" as *;
+@use "utils" as *;
+
+.site-footer {
+  border-top: 1px solid var(--color-mischka);
+  padding: 30px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--color-ebony-clay);
+}
+
+.site-footer__row:not(:last-of-type) {
+  margin-bottom: 8px;
+}
+
+.site-footer__link {
+  color: var(--color-ebony-clay);
+
+  @include hover-state {
+    color: var(--color-primary);
+  }
+}

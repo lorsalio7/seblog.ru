@@ -1,0 +1,112 @@
+/* ==========================================================================
+Как использовать миксин локального шрифта:
+@include font("Roboto-Bold", "Roboto", 700, normal, "Roboto Bold", "Roboto-Bold");
+==========================================================================
+*/
+
+@mixin font(
+  $name,
+  $font-family,
+  $weight,
+  $style,
+  $font-name-local,
+  $font-name-local-alternate
+) {
+  @font-face {
+    src:
+      local("#{$font-name-local}"),
+      local("#{$font-name-local-alternate}"),
+      url("../fonts/" + $name + ".woff2") format("woff2");
+    font-family: $font-family;
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+/* @include hover {} */
+
+@mixin hover-focus {
+  @media (hover: hover) {
+    &:focus {
+      @content;
+    }
+
+    &:hover {
+      @content;
+    }
+  }
+}
+
+/* @include hover-focus {} */
+
+/* ==========================================================================
+Миксины брейкпоинтов
+==========================================================================
+*/
+
+$xxs: 375px;
+$xs: 425px;
+$sm: 540px;
+$md: 768px;
+
+@mixin max($bp) {
+  $value: $bp - 0.02px;
+
+  @media (max-width: $value) {
+    @content;
+  }
+}
+
+/* @include max(имя_переменной) {} */
+
+@mixin min($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+/* @include min(имя_переменной) {} */
+
+@mixin between($min, $max) {
+  $max-value: $max - 0.02px;
+
+  @media (min-width: $min) and (max-width: $max-value) {
+    @content;
+  }
+}
+
+/* ==========================================================================
+Состояния
+==========================================================================
+*/
+
+@mixin hover-state {
+  @media (any-hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+/* @include min(имя_переменной) {} */
+
+@mixin focus-state {
+  &:focus {
+    @content;
+  }
+}
+
+@mixin active-state {
+  &:active {
+    @content;
+  }
+}

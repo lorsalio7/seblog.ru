@@ -1,0 +1,26 @@
+@use "global" as *;
+@use "utils" as *;
+
+.search-button {
+  position: relative;
+  background-color: var(--color-white);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-mischka);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  @include hover-state {
+    background-color: var(--color-catskill-white);
+  }
+}
+
+.search-button svg {
+  fill: var(--color-ebony-clay);
+}

@@ -1,0 +1,51 @@
+{%- set isEn = page.lang == "en" or page.url.startsWith("/en/") -%}
+
+{% if isEn %}
+<div class="full-post__share share">
+  <ul class="share__list">
+    <li class="share__item">
+      <a class="share__link share__link--tw" href="https://twitter.com/intent/tweet?text={{ title }}&url={{ site.url }}{{ page.url }}&utm_source=share2" title="Share on X"></a>
+    </li>
+    <li class="share__item">
+      <a class="share__link share__link--tg" href="https://t.me/share/url?url={{ site.url }}{{ page.url }}&text={{ title }}&utm_source=share2" title="Share on Telegram"></a>
+    </li>
+    <li class="share__item">
+      <button
+        class="share__link share__link--copy"
+        type="button"
+        data-copy-url="{{ site.url }}{{ page.url }}"
+        data-copy-info="Copied"
+        title="Copy link"
+        aria-label="Copy link"
+      ></button>
+    </li>
+  </ul>
+</div>
+{% else %}
+<div class="full-post__share share">
+  <ul class="share__list">
+    <li class="share__item">
+      <a class="share__link share__link--tw" href="https://twitter.com/intent/tweet?text={{ title }}&url={{ site.url }}{{ page.url }}&utm_source=share2" title="Поделиться в X"></a>
+    </li>
+    <li class="share__item">
+      <a class="share__link share__link--ok" href="https://connect.ok.ru/offer?url={{ site.url }}{{ page.url }}&title={{ title }}&utm_source=share2" title="Поделиться в Одноклассники"></a>
+    </li>
+    <li class="share__item">
+      <a class="share__link share__link--tg" href="https://t.me/share/url?url={{ site.url }}{{ page.url }}&text={{ title }}&utm_source=share2" title="Поделиться в Телеграм"></a>
+    </li>
+    <li class="share__item">
+      <a class="share__link share__link--vk" href="https://vk.com/share.php?url={{ site.url }}{{ page.url }}&title={{ title }}&utm_source=share2" title="Поделиться в Вконтакте"></a>
+    </li>
+    <li class="share__item">
+      <button
+        class="share__link share__link--copy"
+        type="button"
+        data-copy-url="{{ site.url }}{{ page.url }}"
+        data-copy-info="Скопировано"
+        title="Копировать ссылку"
+        aria-label="Копировать ссылку"
+      ></button>
+    </li>
+  </ul>
+</div>
+{% endif %}

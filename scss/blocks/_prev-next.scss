@@ -1,0 +1,74 @@
+@use "global" as *;
+@use "utils" as *;
+
+.prev-next {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.prev-next__container {
+  display: flex;
+
+  @include max($md) {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.prev-next__prev,
+.prev-next__next {
+  flex-basis: 49%;
+
+  @include max($md) {
+    flex-basis: initial;
+    max-width: 500px;
+  }
+}
+
+.prev-next__prev {
+  padding-left: 17px;
+  text-align: left;
+  background-image: url("../img/left-arrow-ic.svg");
+  background-position: top 19px left;
+  background-size: 6px 10px;
+  background-repeat: no-repeat;
+
+  @include max($xxs) {
+    background-position: top 17px left;
+  }
+}
+
+.prev-next__next {
+  margin-left: auto;
+  padding-right: 17px;
+  text-align: right;
+  background-image: url("../img/right-arrow-ic.svg");
+  background-position: top 19px right;
+  background-size: 6px 10px;
+  background-repeat: no-repeat;
+
+  @include max($md) {
+    margin-left: initial;
+  }
+
+  @include max($xxs) {
+    background-position: top 17px right;
+  }
+}
+
+.prev-next__title {
+  font-size: 16px;
+  line-height: 1.4;
+
+  @include max($xxs) {
+    font-size: 14px;
+  }
+}
+
+.prev-next__link {
+  color: var(--color-ebony-clay);
+
+  @include hover-state {
+    color: var(--color-primary);
+  }
+}

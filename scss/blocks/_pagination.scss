@@ -1,0 +1,81 @@
+@use "global" as *;
+@use "utils" as *;
+
+.pagination__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 60px;
+  padding-bottom: 60px;
+
+  @include max($xs) {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+}
+
+.pagination__previous-link {
+  margin-right: auto;
+}
+
+.pagination__next-link {
+  margin-left: auto;
+}
+
+.pagination__previous-link,
+.pagination__next-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-mischka);
+  border-radius: 8px;
+  padding: 15px 20px;
+  line-height: 0;
+  text-decoration: none;
+  color: var(--color-ebony-clay);
+  background-color: var(--color-white);
+  cursor: pointer;
+
+  @include hover-state {
+    border: 1px solid var(--color-ebony-clay);
+    color: var(--color-white);
+    background-color: var(--color-ebony-clay);
+  }
+
+  @include max($xs) {
+    padding-right: 12px;
+    padding-left: 12px;
+    width: initial;
+  }
+}
+
+.pagination__previous-link svg,
+.pagination__next-link svg {
+  width: 7px;
+  fill: currentcolor;
+}
+
+.pagination__previous-link svg {
+  margin-right: 2px;
+}
+
+.pagination__previous-link span {
+  display: inline;
+  margin-left: 6px;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 0;
+  text-transform: uppercase;
+}
+
+.pagination__next-link svg {
+  margin-left: 2px;
+}
+
+.pagination__next-link span {
+  display: inline;
+  margin-right: 6px;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+}

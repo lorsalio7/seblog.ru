@@ -1,0 +1,86 @@
+@use "global" as *;
+@use "utils" as *;
+
+.support {
+  border: 2px solid var(--color-mischka);
+  padding: 28px 36px;
+  background-color: var(--color-white);
+  margin-bottom: 30px;
+
+  @include max($md) {
+    padding: 20px 28px;
+  }
+
+  @include max($sm) {
+    padding: 20px;
+  }
+
+  @include max($xxs) {
+    padding: 15px;
+  }
+}
+
+.support__subtitle {
+  margin-top: 0;
+  margin-bottom: 17px;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 17px;
+  text-transform: uppercase;
+  color: var(--color-gull-gray);
+
+  @include max($xxs) {
+    margin-bottom: 12px;
+  }
+}
+
+.support__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  @include max($md) {
+    flex-direction: column;
+  }
+}
+
+.support__text {
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-right: 12px;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--color-ebony-clay);
+
+  @include max($md) {
+    margin-right: 0;
+    margin-bottom: 16px;
+  }
+}
+
+.support__link {
+  padding: 16px 24px;
+  border-radius: 4px;
+  color: var(--color-white);
+  font-weight: 700;
+  text-decoration: none;
+  background-color: var(--color-ebony-clay);
+  flex-shrink: 0;
+
+  @include hover-state {
+    opacity: 0.8;
+  }
+
+  @include max($md) {
+    align-self: center;
+  }
+
+  @include max($xs) {
+    font-size: 14px;
+    padding: 16px;
+  }
+
+  @include max($xxs) {
+    padding: 16px 12px;
+  }
+}

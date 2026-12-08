@@ -1,0 +1,38 @@
+{%- set isEn = page.lang == "en" or page.url.startsWith("/en/") -%}
+{%- set counterpart = collections.all | getTranslationCounterpart(page) -%}
+{%- set ogImage = postimage or page.postimage -%}
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ title }} | {{ site.shortname }}</title>
+{% include "search-data.njk" %}
+<meta property="og:locale" content="{{ 'en_US' if isEn else 'ru_RU' }}" />
+<meta name="description" content="{{ description }}" />
+<meta property="og:description" content="{{ description }}" />
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+<meta property="og:site_name" content="{{ site.fullname_en if isEn else site.fullname }}" />
+<link rel="alternate" hreflang="{{ 'en' if isEn else 'ru' }}" href="{{ site.url }}{{ page.url }}" />
+{%- if counterpart -%}
+<link rel="alternate" hreflang="{{ counterpart.lang }}" href="{{ site.url }}{{ counterpart.url }}" />
+{%- endif -%}
+{% if postimage %}
+<meta property="og:image" content="{{ site.url }}{{ postimage }}" />
+{% else %}
+<meta property="og:image" content="{{ site.url }}/img/imagehome.jpg" />
+{% endif %}
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="{{ title }}" />
+<meta property="twitter:description" content="{{ description }}" />
+{% if page.postimage %}
+<meta property="twitter:image" content="{{ site.url }}{{ postimage }}" />
+{% else %}
+<meta property="twitter:image" content="{{ site.url }}/img/imagehome.jpg" />
+{% endif %}
+{% if custom_styles %}
+<link rel="stylesheet" href="{{ custom_styles }}">
+{% endif %}
+
+<link rel="stylesheet" href="/css/styles.css">

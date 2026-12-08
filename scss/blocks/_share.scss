@@ -1,0 +1,88 @@
+@use "global" as *;
+@use "utils" as *;
+
+.share__list {
+  display: flex;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.share__item:not(:last-of-type) {
+  margin-right: 13px;
+}
+
+.share__link {
+  display: block;
+  width: 40px;
+  height: 40px;
+  background-position: center;
+  background-size: 20px;
+  background-repeat: no-repeat;
+
+  @include hover-state {
+    opacity: 0.8;
+  }
+
+  &--copy {
+    position: relative;
+  }
+}
+
+.share__link--tw {
+  background-image: url("../img/share-tw.svg");
+  background-color: #2a323e;
+}
+
+.share__link--mm {
+  background-image: url("../img/share-mm.svg");
+  background-size: 22px;
+  background-color: #005ff9;
+}
+
+.share__link--ok {
+  background-image: url("../img/share-ok.svg");
+  background-size: 14px;
+  background-color: #ee8208;
+}
+
+.share__link--tg {
+  background-image: url("../img/share-tg.svg");
+  background-color: #26a4e3;
+}
+
+.share__link--vk {
+  background-image: url("../img/share-vk.svg");
+  background-color: #07f;
+}
+
+.share__link--copy {
+  cursor: pointer;
+  border: none;
+  background-image: url("../img/share-copy.svg");
+  background-color: #475569;
+}
+
+.share__link--copy::before {
+  content: attr(data-copy-info);
+  display: block;
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 10px);
+  background-color: var(--color-catskill-white);
+  padding: 4px 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.share__link--copy.is-copied::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
